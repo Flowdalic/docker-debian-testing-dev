@@ -1,25 +1,15 @@
 #!/usr/bin/env bash
-set -x
 set -euo pipefail
 
-git clone \
-    --depth 10 \
-    https://github.com/Flowdalic/opencilk
+readonly OPENCILK_VERSION="3.0"
+readonly OPENCILK_TARBALL="opencilk-${OPENCILK_VERSION}.0-x86_64-linux-gnu-ubuntu-24.04.tar.gz"
+readonly OPENCILK_URL="https://github.com/OpenCilk/opencilk-project/releases/download/opencilk/v${OPENCILK_VERSION}/${OPENCILK_TARBALL}"
 
-git -C opencilk \
-    submodule update \
-    --init \
-    --recursive \
-    --depth 1
+readonly INSTALL_PREFIX="/opt/opencilk"
 
-pushd opencilk
+mkdir -p "${INSTALL_PREFIX}"
+curl -L "${OPENCILK_URL}" |\
+    tar -xz --strip-components=1 -C "${INSTALL_PREFIX}"
 
-BUILD_TYPE="Release" \
-  INSTALL_PREFIX="/opt/opencilk" \
-  ./build.sh
-
-ninja -C build install
-
-popd
-
-rm -rf opencilk
+# Smoke test.
+"${INSTALL_PREFIX}/bin/clang" --version

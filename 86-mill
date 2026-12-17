@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly MILL_VERSION="0.11.1"
+readonly MILL_VERSION="1.4.1"
 
-curl -L "https://github.com/com-lihaoyi/mill/releases/download/${MILL_VERSION}/${MILL_VERSION}-assembly" \
+curl -L "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/${MILL_VERSION}/mill-dist-${MILL_VERSION}.exe" \
      > /usr/local/bin/mill
 chmod +x /usr/local/bin/mill

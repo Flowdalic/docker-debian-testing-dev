@@ -3,11 +3,38 @@ set -euo pipefail
 
 source config
 
-echo "VERSION_CODENAME=trixie" >> /etc/os-release
-
-wget https://apt.llvm.org/llvm.sh
-chmod +x llvm.sh
-
-for LLVM_MAJOR_VERSION in 15 16; do
-    ./llvm.sh ${LLVM_MAJOR_VERSION} all
+PACKAGES=()
+for v in "${LLVM_MAJOR_VERSIONS[@]}"; do
+	PACKAGES+=(
+		clang-${v}
+		clang-format-${v}
+		clang-tidy-${v}
+		clang-tools-${v}
+		clangd-${v}
+		libclang-${v}-dev
+		libclang-common-${v}-dev
+		libclang-cpp${v}-dev
+		libclang-rt-${v}-dev
+		libpolly-${v}-dev
+		lld-${v}
+		llvm-${v}
+		llvm-${v}-dev
+		llvm-${v}-tools
+	)
 done
+
+# These packages conflict with the same packages of other LLVM
+# versions, hence only install them for the primary version.
+v="${LLVM_MAJOR_VERSION}"
+PACKAGES+=(
+	libc++-${v}-dev
+	libc++abi-${v}-dev
+	libomp-${v}-dev
+	libunwind-${v}-dev
+	lldb-${v}
+)
+
+# include-what-you-use, built against Debian's default LLVM.
+PACKAGES+=(iwyu)
+
+apt-get ${APT_INSTALL} "${PACKAGES[@]}"

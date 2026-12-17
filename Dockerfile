@@ -11,9 +11,6 @@ RUN chmod 755 /20-install && /20-install
 COPY 50-llvm /
 RUN chmod 755 /50-llvm && /50-llvm
 
-COPY 65-iwyu /
-RUN chmod 755 /65-iwyu && /65-iwyu
-
 COPY 68-instrumented-libc++ /
 RUN chmod 755 /68-instrumented-libc++ && /68-instrumented-libc++
 

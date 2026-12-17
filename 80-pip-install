@@ -2,10 +2,7 @@
 set -euo pipefail
 
 declare -A PIP_PACKAGES=(
-	[mypy]=1.4.1
-	[pdoc3]=0.10.0
-	[yapf]=0.40.1
-	[meson]=1.2.0
+	[pdoc3]=0.11.6
 )
 
 for pip_package in "${!PIP_PACKAGES[@]}"; do

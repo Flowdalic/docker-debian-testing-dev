@@ -41,9 +41,11 @@ liburcu-dev
 liburing-dev
 linux-perf
 lsb-release
+meson
+mypy
 nasm
 ninja-build
-openjdk-17-jdk-headless
+openjdk-${OPENJDK_VERSION}-jdk-headless
 openssh-client
 parallel
 pkg-config
@@ -70,7 +72,6 @@ ripgrep
 rsync
 rubber
 shellcheck
-software-properties-common
 sudo
 tarlz
 texinfo
@@ -79,6 +80,7 @@ transfig
 tree
 valgrind
 wget
+yapf3
 EOF
 apt-get ${APT_INSTALL} ${DEFAULT_PACKAGES[@]}
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly LLVM_MAJOR_VERSION=15
+source config
 
 CLANG_TOOLS=()
 CLANG_TOOLS+=(clang)
@@ -10,7 +10,9 @@ CLANG_TOOLS+=(clang-format)
 CLANG_TOOLS+=(clang-tidy)
 CLANG_TOOLS+=(run-clang-tidy)
 for CLANG_TOOL in "${CLANG_TOOLS[@]}"; do
-	ln "/usr/bin/${CLANG_TOOL}-${LLVM_MAJOR_VERSION}" "/usr/bin/${CLANG_TOOL}"
+	# Some of those may already be provided by Debian (e.g., via iwyu
+	# depending on clang), hence force our version.
+	ln -sf "${CLANG_TOOL}-${LLVM_MAJOR_VERSION}" "/usr/bin/${CLANG_TOOL}"
 done
 
 # Make libomp findable via e.g. Meson's find_library()

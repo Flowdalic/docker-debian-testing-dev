@@ -4,4 +4,11 @@ set -euo pipefail
 APT_INSTALL="install -y --no-install-recommends"
 export DEBIAN_FRONTEND="noninteractive"
 
-readonly GCC_MAJOR_VERSION="12"
+readonly GCC_MAJOR_VERSION="16"
+readonly OPENJDK_VERSION="25"
+# The LLVM versions to install from Debian. The last one is the
+# primary version: only it gets the packages that conflict between
+# versions (libc++, libomp, libunwind, lldb) and the unversioned
+# symlinks.
+readonly LLVM_MAJOR_VERSIONS=(22 23)
+readonly LLVM_MAJOR_VERSION="${LLVM_MAJOR_VERSIONS[-1]}"

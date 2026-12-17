@@ -3,10 +3,14 @@ set -euo pipefail
 
 source config
 
-readonly LLVM_VERSION="15.0.7"
+# Should match the version of Debian's clang-${LLVM_MAJOR_VERSION}.
+readonly LLVM_VERSION="23.1.7"
 readonly LLVM_SOURCES="https://github.com/llvm/llvm-project/releases/download/llvmorg-${LLVM_VERSION}/llvm-project-${LLVM_VERSION}.src.tar.xz"
-declare -ir LLVM_MAJOR_VERSION=$(cut -d. -f1 <<< "${LLVM_VERSION}")
 
+if [[ "${LLVM_VERSION%%.*}" != "${LLVM_MAJOR_VERSION}" ]]; then
+	echo "LLVM_VERSION ${LLVM_VERSION} does not match LLVM_MAJOR_VERSION ${LLVM_MAJOR_VERSION}"
+	exit 1
+fi
 
 readonly WORKDIR="llvm-${LLVM_VERSION}"
 
@@ -22,9 +26,9 @@ pushd build
 export CC="clang-${LLVM_MAJOR_VERSION}"
 export CXX="clang++-${LLVM_MAJOR_VERSION}"
 
-cmake -GNinja ../llvm \
+cmake -GNinja ../runtimes \
 	-DCMAKE_BUILD_TYPE=Release \
-	-DLLVM_ENABLE_PROJECTS="libcxx;libcxxabi" \
+	-DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind" \
 	-DLLVM_USE_SANITIZER=MemoryWithOrigins
 
 cmake --build . -- cxx cxxabi
